@@ -24,8 +24,8 @@ class GoogleCloudCPPConan(ConanFile):
         self.requires.add("grpc/1.20.1@{}/{}".format(self.user, self.channel))
         self.requires.add("crc32c/1.0.6@{}/{}".format(self.user, self.channel))
         self.requires.add("curl/7.64.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("protobuf/3.6.1@bincrafters/stable")
-        self.requires.add("protoc_installer/3.6.1@bincrafters/stable")
+        self.requires.add("protobuf/3.6.1@{}/{}".format(self.user, self.channel))
+        self.requires.add("protoc_installer/3.6.1@{}/{}".format(self.user, self.channel))
         self.requires.add("OpenSSL/1.1.1@{}/{}".format(self.user, self.channel))
 
     def source(self):
