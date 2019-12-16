@@ -3,7 +3,7 @@ import os
 
 class GoogleCloudCPPConan(ConanFile):
     name = "google_cloud_cpp"
-    version = "0.8.1"
+    version = "0.14.0"
     url = "https://github.com/googleapis/google-cloud-cpp"
     homepage = "https://github.com/googleapis/google-cloud-cpp"
     settings = "os", "compiler", "build_type", "arch"
@@ -27,9 +27,11 @@ class GoogleCloudCPPConan(ConanFile):
         self.requires.add("protobuf/3.6.1@bincrafters/stable")
         self.requires.add("protoc_installer/3.6.1@bincrafters/stable")
         self.requires.add("OpenSSL/1.1.1@{}/{}".format(self.user, self.channel))
+        self.requires.add("googleapis/0.1.5@{}/{}".format(self.user, self.channel))
 
     def source(self):
-        self.run("git clone https://github.com/googleapis/google-cloud-cpp.git")
+        self.run("git clone git@github.vaticlabs.net:anthony/google-cloud-cpp.git")
+        self.run("cd google-cloud-cpp && git checkout v{} && cd ..".format(self.version))
         cmake_path = os.path.join("google-cloud-cpp", "google", "cloud", "CMakeLists.txt")
         tools.replace_in_file(cmake_path, "add_subdirectory(bigtable)", "")
         tools.replace_in_file(cmake_path, "add_subdirectory(examples)", "")
