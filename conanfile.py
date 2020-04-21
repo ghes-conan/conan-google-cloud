@@ -3,7 +3,7 @@ import os
 
 class GoogleCloudCPPConan(ConanFile):
     name = "google_cloud_cpp"
-    version = "0.15.0"
+    version = "0.21.0"
     url = "https://github.com/googleapis/google-cloud-cpp"
     homepage = "https://github.com/googleapis/google-cloud-cpp"
     settings = "os", "compiler", "build_type", "arch"
@@ -27,8 +27,8 @@ class GoogleCloudCPPConan(ConanFile):
         self.requires.add("protobuf/3.9.1@bincrafters/stable")
         self.requires.add("protoc_installer/3.9.1@bincrafters/stable")
         self.requires.add("OpenSSL/1.1.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("google_cloud_cpp_common/0.16.0@{}/{}".format(self.user, self.channel))
-        self.requires.add("googleapis/0.2.1@{}/{}".format(self.user, self.channel))
+        self.requires.add("google_cloud_cpp_common/0.25.0@{}/{}".format(self.user, self.channel))
+        self.requires.add("googleapis/0.6.0@{}/{}".format(self.user, self.channel))
 
     def source(self):
         self.run("git clone git@github.vaticlabs.net:anthony/google-cloud-cpp.git")
