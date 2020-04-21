@@ -21,14 +21,7 @@ class GoogleCloudCPPConan(ConanFile):
     _build_subfolder = "build_subfolder"
 
     def requirements(self):
-        self.requires.add("grpc/1.24.3@{}/{}".format(self.user, self.channel))
-        self.requires.add("crc32c/1.0.6@{}/{}".format(self.user, self.channel))
-        self.requires.add("curl/7.64.1@{}/{}".format(self.user, self.channel))
-        self.requires.add("protobuf/3.9.1@bincrafters/stable")
-        self.requires.add("protoc_installer/3.9.1@bincrafters/stable")
-        self.requires.add("OpenSSL/1.1.1@{}/{}".format(self.user, self.channel))
         self.requires.add("google_cloud_cpp_common/0.25.0@{}/{}".format(self.user, self.channel))
-        self.requires.add("googleapis/0.6.0@{}/{}".format(self.user, self.channel))
 
     def source(self):
         self.run("git clone git@github.vaticlabs.net:anthony/google-cloud-cpp.git")
